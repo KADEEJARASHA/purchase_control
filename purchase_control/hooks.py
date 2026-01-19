@@ -20,6 +20,26 @@ app_license = "mit"
 # 		"has_permission": "purchase_control.api.permission.has_app_permission"
 # 	}
 # ]
+fixtures = ["Report"]
+
+doctype_js = {
+    "Purchase Approval Request": "public/js/Purchase Approval Request.js"
+    }
+
+
+
+def after_install():
+    import frappe
+    # Create dummy Purchase Approval Request
+    if not frappe.db.exists("Purchase Approval Request", "PAR-DUMMY-001"):
+        frappe.get_doc({
+            "doctype": "Purchase Approval Request",
+            "requester": "Administrator",
+            "total_amount": 150000,
+            "priority": "High",
+            "status": "Approved",
+            "approved_by": "Administrator"
+        }).insert(ignore_permissions=True)
 
 # Includes in <head>
 # ------------------
